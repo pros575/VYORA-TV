@@ -1,6 +1,10 @@
 name: VYORA TV Android Build
 
-on: [push, workflow_dispatch]
+on:
+push:
+branches:
+- main
+workflow_dispatch:
 
 jobs:
 build:
@@ -8,12 +12,10 @@ runs-on: ubuntu-latest
 steps:
 - name: Download project
 uses: actions/checkout@v4
-
-  - name: Install Java
-    uses: actions/setup-java@v4
-    with:
-      distribution: temurin
-      java-version: '17'
-
-  - name: Build Android APK
-    run: echo "VYORA TV build started"
+- name: Install Java
+uses: actions/setup-java@v4
+with:
+distribution: temurin
+java-version: '17'
+- name: Check project
+run: echo "VYORA TV build started"
