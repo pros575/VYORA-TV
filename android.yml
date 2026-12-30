@@ -1,6 +1,6 @@
 name: VYORA TV Android APK Build
 
-on:
+'on':
 push:
 branches:
 - main
@@ -13,23 +13,17 @@ jobs:
 build:
 name: Build Android APK
 runs-on: ubuntu-latest
-
 steps:
-  - name: Checkout VYORA TV
-    uses: actions/checkout@v4
+- name: Checkout VYORA TV
+uses: actions/checkout@v4
 
-  - name: Set up Java 17
+  - name: Set up Java
     uses: actions/setup-java@v4
     with:
       distribution: temurin
       java-version: '17'
 
-  - name: Set up Gradle
-    uses: gradle/actions/setup-gradle@v4
-    with:
-      gradle-version: '8.9'
-
-  - name: Build VYORA TV
+  - name: Build APK
     run: gradle assembleDebug
 
   - name: Upload APK
