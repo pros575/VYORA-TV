@@ -11,7 +11,7 @@ build:
 runs-on: ubuntu-latest
 steps:
 - name:  project
-uses: actions/
+
 - name:  Java
 uses: actions/setup-java@v4
 with:
