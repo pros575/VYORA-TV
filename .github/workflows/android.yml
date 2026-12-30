@@ -10,9 +10,9 @@ jobs:
 build:
 runs-on: ubuntu-latest
 steps:
-- name: Download project
+- name:  project
 uses: actions/
-- name: Install Java
+- name:  Java
 uses: actions/setup-java@v4
 with:
 distribution: temurin
